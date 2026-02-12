@@ -1,27 +1,47 @@
-﻿import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import CustomerMenu from './components/CustomerMenu'
 import Navbar from './components/Navbar'
+import { AUTH_STORAGE_KEY } from './services/api/apiClient'
+import type { AuthSession } from './services/types/authTypes'
 import HomePage from './pages/HomePage'
 import LoginPage from './pages/LoginPage'
 
 function App() {
   const [view, setView] = useState<'home' | 'login'>('home')
-  const [auth, setAuth] = useState(false)
+  const [authSession, setAuthSession] = useState<AuthSession | null>(null)
   const [showServices, setShowServices] = useState(false)
   const [selectedService, setSelectedService] = useState('')
 
+  useEffect(() => {
+    const raw = localStorage.getItem(AUTH_STORAGE_KEY)
+    if (!raw) {
+      return
+    }
+
+    try {
+      const parsed = JSON.parse(raw) as AuthSession
+      if (parsed?.accessToken) {
+        setAuthSession(parsed)
+      }
+    } catch {
+      localStorage.removeItem(AUTH_STORAGE_KEY)
+    }
+  }, [])
+
   const handleLogout = () => {
-    setAuth(false)
+    setAuthSession(null)
+    localStorage.removeItem(AUTH_STORAGE_KEY)
     setShowServices(false)
     setSelectedService('')
   }
 
   const handleBookClick = () => {
-    if (!auth) {
+    if (!authSession) {
       setView('login')
       return
     }
+
     setShowServices(true)
     document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })
   }
@@ -30,8 +50,9 @@ function App() {
     return (
       <LoginPage
         onBack={() => setView('home')}
-        onAuthenticated={() => {
-          setAuth(true)
+        onAuthenticated={(session) => {
+          setAuthSession(session)
+          localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(session))
           setView('home')
         }}
       />
@@ -43,14 +64,14 @@ function App() {
       <Navbar
         onLoginClick={() => setView('login')}
         onBookClick={handleBookClick}
-        customerMenu={auth ? <CustomerMenu onLogout={handleLogout} /> : undefined}
+        customerMenu={authSession ? <CustomerMenu onLogout={handleLogout} /> : undefined}
       />
       <HomePage
-        canSelectService={auth && showServices}
+        canSelectService={Boolean(authSession) && showServices}
         selectedService={selectedService}
         onBookClick={handleBookClick}
         onSelectService={setSelectedService}
-        isBookingVisible={auth && showServices}
+        isBookingVisible={Boolean(authSession) && showServices}
       />
     </div>
   )
