@@ -25,7 +25,14 @@ export default function ServicesSection({
               key={service.id}
               className="bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden"
             >
-              <img src={service.image} alt={service.title} className="h-56 w-full object-cover" loading="lazy" />
+              <div className="h-64 w-full overflow-hidden bg-slate-100">
+                <img
+                  src={service.image}
+                  alt={service.title}
+                  className={`h-full w-full object-cover ${service.imageClassName ?? 'object-center'}`}
+                  loading="lazy"
+                />
+              </div>
               <div className="p-8">
                 <h3 className="text-2xl font-semibold mb-4">{service.title}</h3>
                 <ul className="grid grid-cols-2 gap-3 text-gray-700 text-sm">

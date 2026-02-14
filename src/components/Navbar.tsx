@@ -1,4 +1,5 @@
-﻿import type { ReactNode } from 'react'
+import type { ReactNode } from 'react'
+import BrandLogo from './BrandLogo'
 
 interface NavbarProps {
   onLoginClick: () => void
@@ -10,7 +11,7 @@ export default function Navbar({ onLoginClick, onBookClick, customerMenu }: Navb
   return (
     <header className="sticky top-0 bg-white shadow z-50">
       <div className="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
-        <div className="text-2xl font-heading font-bold text-primary">CareDay</div>
+        <BrandLogo />
         <nav className="hidden md:flex space-x-6">
           <a href="#services" className="hover:text-primary">
             Services
@@ -36,3 +37,4 @@ export default function Navbar({ onLoginClick, onBookClick, customerMenu }: Navb
     </header>
   )
 }
+

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 
 import { authApi } from '../services/api/authApi'
+import BrandLogo from '../components/BrandLogo'
 import type { AuthSession } from '../services/types/authTypes'
 
 interface LoginPageProps {
@@ -108,7 +109,7 @@ export default function LoginPage({ onBack, onAuthenticated }: LoginPageProps) {
     <div className="min-h-screen bg-[#fafafa] text-gray-800 font-body">
       <header className="sticky top-0 bg-white shadow z-50">
         <div className="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
-          <div className="text-2xl font-heading font-bold text-primary">CareDay</div>
+          <BrandLogo />
           <button className="border border-gray-200 px-4 py-2 rounded-lg text-sm" onClick={onBack}>
             Back to Home
           </button>
@@ -225,5 +226,6 @@ export default function LoginPage({ onBack, onAuthenticated }: LoginPageProps) {
     </div>
   )
 }
+
 
 

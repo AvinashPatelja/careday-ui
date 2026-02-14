@@ -11,7 +11,7 @@ export function createApiClient(options: ApiClientFactoryOptions): AxiosInstance
     headers: {
       'Content-Type': 'application/json',
     },
-    timeout: 15000,
+    timeout: 120000,
   })
 
   client.interceptors.request.use((config) => {

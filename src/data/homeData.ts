@@ -3,6 +3,7 @@
     id: 'elderly',
     title: 'Elderly Care',
     image: '/images/SeniorCare.jpg',
+    imageClassName: 'object-[50%_28%]',
     features: [
       'Mobility Support',
       'Medication',
@@ -16,6 +17,7 @@
     id: 'baby',
     title: 'Baby Care / Nanny',
     image: '/images/BabyCare.jpg',
+    imageClassName: 'object-center',
     features: ['Bathing', 'Feeding', 'Playtime', 'Sleep Routines', 'School Escort', 'Baby Laundry'],
   },
 ]
